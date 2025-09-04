@@ -1,25 +1,22 @@
-import logo from './logo.svg';
+import { Container } from '@mui/material';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import './App.css';
-
+import Header from './components/Header';
+import Post from './components/Post';
+import Detail from './components/Detail';
+import Details from './components/Details';
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <Container>
+        <Header />
+        <Routes>
+          <Route path="/" element={<Post />} />
+          <Route path="/Detail" element={<Detail />} />
+          <Route path='/Details'element={<Details />}/>
+        </Routes>
+      </Container>
+    </Router>
   );
 }
-
 export default App;
